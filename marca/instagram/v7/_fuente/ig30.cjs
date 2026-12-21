@@ -14,6 +14,7 @@ const defs = `<svg width="0" height="0" style="position:absolute"><defs>
 <filter id="trazo"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
 <filter id="grano"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .16 0"/></filter>
 <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.3" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".03" seed="4"/><feDisplacementMap in="c" scale="3"/></filter>
+<filter id="borde" x="-25%" y="-25%" width="150%" height="150%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="7" result="b"/><feOffset in="b" dx="5" dy="12" result="o"/><feFlood flood-color="rgb(42,36,32)" flood-opacity=".3"/><feComposite in2="o" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <pattern id="semitono" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="${T}" opacity=".14"/></pattern>
 <pattern id="cuadri" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#C9DAF0" stroke-width="1.6"/></pattern>
 </defs></svg>`;
@@ -22,17 +23,17 @@ const estilo = `<style>
 .mk{font-weight:800;background:linear-gradient(100deg,transparent 0 2%,${C.marca} 3% 96%,transparent 97%) 0 62%/100% 52% no-repeat;padding:0 4px;-webkit-box-decoration-break:clone}
 .mano{font-family:Gaegu;font-weight:700;line-height:1.05}
 .chip{display:inline-block;font:800 22px Inter;letter-spacing:.08em;padding:8px 18px;border-radius:30px;border:3px solid ${T}}
-.sticker{filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 1px 1px rgba(0,0,0,.25)) drop-shadow(6px 14px 12px rgba(42,36,32,.28))}
+.sticker{filter:url(#borde)}
 .sombra{box-shadow:0 1px 1px rgba(0,0,0,.08),0 4px 6px rgba(42,36,32,.08),6px 18px 26px rgba(42,36,32,.22)}
 </style>`;
 // ---------- texturas y fondo ----------
 const textura = () => `<svg class="ab" style="inset:0;z-index:40;pointer-events:none;mix-blend-mode:multiply" width="${W}" height="${H}"><rect width="100%" height="100%" filter="url(#grano)"/></svg>
-<div class="ab" style="inset:0;z-index:39;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,30,20,.16) 100%);mix-blend-mode:multiply"></div>`;
-const garabatos = (c = 'rgba(42,36,32,.28)', seed = 1) => { const pos = [[40, 1180], [1000, 620], [990, 1100], [30, 700], [520, 1230], [960, 250]]; const g = [
+<div class="ab" style="inset:0;z-index:39;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(60,30,20,.08) 100%);mix-blend-mode:multiply"></div>`;
+const garabatos = (c = 'rgba(255,255,255,.55)', seed = 1) => { const pos = [[1000, 620], [30, 700], [990, 1110], [960, 250]]; const g = [
   s => `<path d="M0 12 l8 -12 l8 12 l12 4 l-12 4 l-8 12 l-8 -12 l-12 -4 z" fill="none" stroke="${c}" stroke-width="3" transform="translate(12 0)"/>`,
   s => `<path d="M0 10 q10 -14 20 0 t20 0 t20 0" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
   s => `<circle cx="10" cy="10" r="8" fill="none" stroke="${c}" stroke-width="3"/><circle cx="34" cy="20" r="4" fill="${c}"/>`,
-  s => `<path d="M2 2 l26 26 M28 2 l-26 26" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`];
+  s => `<path d="M16 28 C2 18 4 4 16 12 C28 4 30 18 16 28 Z" fill="none" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>`];
   return pos.map(([x, y], i) => `<svg class="ab" style="left:${x}px;top:${y}px;z-index:1;overflow:visible" width="60" height="40"><g filter="url(#trazo)">${g[(i + seed) % 4]()}</g></svg>`).join(''); };
 const fondo = (bg, seed) => `<div class="ab" style="inset:0;background:${bg}"></div><svg class="ab" style="inset:0" width="${W}" height="${H}"><rect width="100%" height="100%" fill="url(#semitono)" opacity=".55"/></svg>${garabatos(undefined, seed)}`;
 // ---------- piezas del collage ----------
@@ -80,7 +81,7 @@ const cupon = (bg, gancho, k2 = 'vale', folio = '0001') => lamina({ bg, area: 'S
     <div class="ab mano" style="left:60px;top:44px;font-size:44px;color:${VINO}">cupón · tu primera consulta</div>
     <div class="ab br" style="left:52px;top:96px;font-size:200px;color:${T};line-height:1;text-shadow:5px 5px 0 rgba(255,214,0,.55)">$199<span style="font-size:52px;text-shadow:none"> MXN</span></div>
     <div class="ab tx" style="left:60px;top:330px;width:560px;font-size:31px;line-height:1.5">✔ te escuchamos <b>sin juzgarte</b><br>✔ te explicamos <b>tus opciones</b><br>✔ <b>videollamada, llamada o WhatsApp</b></div>
-    <div class="ab" style="left:672px;top:46px;width:260px;text-align:center"><div class="mano" style="font-size:36px;color:${T}">válido en</div><div class="br" style="font-size:40px;line-height:1.1;margin-top:6px">Sonora<br>Baja California<br>BCS</div><div class="tx" style="font-size:23px;margin-top:16px">Penal · Civil · Familiar<br>Abogada con cédula y 32 años de experiencia</div>
+    <div class="ab" style="left:672px;top:46px;width:260px;text-align:center"><div class="mano" style="font-size:36px;color:${T}">te ayudamos en</div><div class="br" style="font-size:44px;line-height:1.18;margin-top:8px;text-align:left;padding-left:36px">${[["Penal",C.coral],["Civil",C.azul],["Familiar",C.verde]].map(([t,c])=>`<div><span style="display:inline-block;width:22px;height:22px;border-radius:50%;background:${c};border:3px solid ${T};margin-right:12px;vertical-align:4px"></span>${t}</div>`).join("")}</div><div class="tx" style="font-size:23px;margin-top:16px">Abogada con cédula<br>y <b>32 años</b> de experiencia</div>
       <div style="margin:18px auto 0;width:200px;height:54px;background:repeating-linear-gradient(90deg,${T} 0 3px,transparent 3px 6px,${T} 6px 10px,transparent 10px 12px,${T} 12px 13px,transparent 13px 17px)"></div><div class="tx" style="font-size:18px;letter-spacing:.3em">Nº ${folio}</div></div>
   </div>
   ${cinta(90, 300, -12, 170, 1)}${cinta(830, 860, 10, 170, 2)}
@@ -96,7 +97,7 @@ const mitoLam = (bg, i, area, mama, ley, hacer, fuente, monO, tc = 1, hh = 470) 
   ${hoja(56, 440, 800, hh, `<div class="ab mano" style="left:104px;top:36px;font-size:44px;color:${C.rojo}">lo que dice la ley:</div><div class="ab tx" style="left:104px;right:36px;top:96px;font-size:36px;line-height:57px">${ley}</div><div class="ab tx" style="left:104px;right:30px;bottom:30px;font-size:23px;color:#6E6762">📖 ${fuente}</div>`, 1.2)}
   ${clip(780, 400, 10)}
   ${postit(70, 440 + hh + 50, 600, 230, `<div class="mano" style="font-size:36px;color:${VINO}">✏️ qué hacer hoy:</div><div class="tx" style="font-size:31px;margin-top:8px;line-height:1.3">${hacer}</div>`, -2.5, ['#FFF07A', '#FFD1E3', '#CDEBFF', '#D7F5C9'][tc % 4])}
-  ${st(800, 840, 230, monO)}` });
+  ${st(770, 790, 280, monO, 'monita', 3, 16)}` });
 const S1 = [
   lamina({ bg: C.rosa, area: 'MITOS DE CASA', i: 1, n: 7, cuerpo: `
     <div class="ab br" style="left:56px;top:130px;right:56px;font-size:96px;line-height:.95;z-index:18;color:${T}">Lo que te dijo <span class="is" style="color:#fff">tu mamá</span><br>vs. lo que dice <span class="is" style="color:#fff">la ley</span></div>
@@ -109,11 +110,11 @@ const S1 = [
     <div class="ab" style="left:470px;top:640px;font-size:110px;z-index:16;transform:rotate(-25deg);filter:drop-shadow(4px 8px 6px rgba(0,0,0,.25))">🩴</div>
     ${globo(70, 1040, 430, '“¡porque lo digo yo!”', 42, '#fff', -3)}${globo(560, 1070, 420, '“…según el art. 321” 📜', 40, AM, 3)}
     ${sello(760, 330, 'MITOS DE CASA', '5', VINO, 10, .75)}` }),
-  mitoLam(C.lila, 2, 'FAMILIAR', 'Si te casas, todo lo de él es tuyo.', '<span class="mk">Depende del régimen</span> que elijan al casarse: en <b>sociedad conyugal</b> lo que compran durante el matrimonio es de los dos; en <b>separación de bienes</b>, cada quien conserva lo suyo.', 'Revisa tu <b>acta de matrimonio</b>: ahí aparece qué régimen eligieron.', 'Código Civil de cada estado · régimen patrimonial', { cara: 'guino', izq: 'cintura', der: 'pulgar' }, 0),
+  mitoLam(C.lila, 2, 'FAMILIAR', 'Si te casas, todo lo de él es tuyo.', '<span class="mk">Depende del régimen</span> que elijan al casarse: en <b>sociedad conyugal</b> lo que compran durante el matrimonio es de los dos; en <b>separación de bienes</b>, cada quien conserva lo suyo.', 'Revisa tu <b>acta de matrimonio</b>: ahí aparece qué régimen eligieron.', 'Código Civil · régimen patrimonial del matrimonio', { cara: 'guino', izq: 'cintura', der: 'pulgar' }, 0),
   mitoLam(C.azul, 3, 'CIVIL', 'Un papelito firmado no vale nada.', 'Lo que firmas <span class="mk">te obliga</span>. Un contrato, un pagaré o hasta un <b>recibo sencillo</b> pueden servir como prueba ante un juez.', 'Lee todo, <b>no dejes espacios en blanco</b> y pide tu copia firmada.', 'Código Civil · los contratos obligan a quien los acepta', { cara: 'ceja', izq: 'cintura', der: 'pluma' }, 1),
-  mitoLam(C.coral, 4, 'FAMILIAR', 'Si no estás casada, no tienes ningún derecho.', 'El <span class="mk">concubinato</span> también genera derechos, como <b>alimentos y herencia</b>, si se cumplen requisitos (por ejemplo, cierto tiempo juntos o un hijo en común).', 'Guarda pruebas de la vida en común: <b>comprobantes de domicilio, fotos, actas</b> de tus hijos.', 'Los requisitos cambian por estado: Sonora, BC y BCS', { cara: 'orgullo', izq: 'cintura', der: 'alto', fx: ['chispas'] }, 2),
+  mitoLam(C.coral, 4, 'FAMILIAR', 'Si no estás casada, no tienes ningún derecho.', 'El <span class="mk">concubinato</span> también genera derechos, como <b>alimentos y herencia</b>, si se cumplen requisitos (por ejemplo, cierto tiempo juntos o un hijo en común).', 'Guarda pruebas de la vida en común: <b>comprobantes de domicilio, fotos, actas</b> de tus hijos.', 'Código Civil · concubinato · los requisitos varían', { cara: 'orgullo', izq: 'cintura', der: 'alto', fx: ['chispas'] }, 2),
   mitoLam(C.verde, 5, 'PENAL', 'Si te llega un citatorio, haz como que no lo viste.', 'No presentarte puede traer <b>multas</b> o que te <span class="mk">lleven con apoyo de la policía</span> (medidas de apremio).', 'Toma foto del citatorio, <b>anota la fecha</b> y asesórate antes de ese día.', 'Código Nacional de Procedimientos Penales, art. 104', { cara: 'shock', izq: 'mejilla', der: 'mejilla', fx: ['sudor'] }, 3, 400),
-  mitoLam(C.amar, 6, 'CIVIL', 'El testamento es cosa de ricos.', 'Cualquier persona puede hacerlo, tenga mucho o poco. Sin testamento, tu familia tendría que hacer un <span class="mk">intestado</span>, que suele <b>tardar y costar más</b>.', 'Haz una lista de lo que tienes y a quién se lo dejarías. En <b>septiembre</b> suele haber descuentos.', 'Mes del Testamento · notarías de cada estado', { cara: 'tierna', izq: 'cintura', der: 'corazon', fx: ['corazones'] }, 0),
+  mitoLam(C.amar, 6, 'CIVIL', 'El testamento es cosa de ricos.', 'Cualquier persona puede hacerlo, tenga mucho o poco. Sin testamento, tu familia tendría que hacer un <span class="mk">intestado</span>, que suele <b>tardar y costar más</b>.', 'Haz una lista de lo que tienes y a quién se lo dejarías. En <b>septiembre</b> suele haber descuentos.', 'Mes del Testamento · notarías', { cara: 'tierna', izq: 'cintura', der: 'corazon', fx: ['corazones'] }, 0),
   cupon(C.rosa, `Tu mamá tiene razón en casi todo… ${it('lo legal, pregúntanos')} 💛`, 'tia', '0107'),
 ];
 
@@ -122,7 +123,7 @@ const casilla = (t, sub, y, ic, hecho = false, left = 110) => `<div class="ab" s
 const app = (e, c) => `<div style="height:120px;border-radius:28px;background:${c};background-image:linear-gradient(160deg,rgba(255,255,255,.45),transparent 55%);border:4px solid ${T};display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 6px 0 rgba(42,36,32,.25)">${e}</div>`;
 const S2 = [
   lamina({ bg: C.amar, area: 'GUÁRDALO', i: 1, n: 7, cuerpo: `
-    <div class="ab br" style="left:56px;top:130px;right:56px;font-size:104px;line-height:.92;z-index:18;color:${T}">Kit de<br><span style="-webkit-text-stroke:4px ${T};color:transparent;text-shadow:7px 7px 0 ${C.rojo}">emergencia</span><br>legal 🧰</div>
+    <div class="ab br" style="left:56px;top:130px;right:56px;font-size:104px;line-height:.92;z-index:18;color:${T}">Kit de<br><span style="color:${C.rojo};text-shadow:6px 6px 0 ${T}">emergencia</span><br>legal 🧰</div>
     ${globo(56, 560, 520, '7 cosas que deberías tener <b>en tu celular hoy</b>', 44, '#fff', -2)}
     <div class="ab" style="left:600px;top:420px;width:360px;height:660px;z-index:8;transform:rotate(6deg);background:linear-gradient(135deg,#3a332e,${T});border-radius:58px;padding:18px;box-shadow:inset 0 0 0 3px #555,10px 24px 30px rgba(42,36,32,.35)">
       <div style="width:100%;height:100%;background:${C.papel};border-radius:44px;padding:56px 26px 26px;position:relative;overflow:hidden">

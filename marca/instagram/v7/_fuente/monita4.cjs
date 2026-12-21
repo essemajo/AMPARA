@@ -1,4 +1,4 @@
-// monita v4 — capa de detalle sobre monita3: brillos de pelo, volumen de ropa, sombras suaves, nariz, pestañas.
+// monita v4 — capa de detalle sobre monita3: brillos de pelo, volumen de ropa, sombras suaves, pestañas.
 const M3 = require('./monita3.cjs');
 const { C } = M3;
 const aclara = (hex, k) => { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; r = Math.round(r + (255 - r) * k); g = Math.round(g + (255 - g) * k); b = Math.round(b + (255 - b) * k); return `rgb(${r},${g},${b})`; };
@@ -20,9 +20,9 @@ const lic = (o = {}) => {
   s = s.replace(/<path d="([^"]+)" fill="none" stroke="var\(--manga,var\(--saco\)\)" stroke-width="20"([^>]*)\/>/g, (m, d) => m + `<path d="${d}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="7" stroke-linecap="round" transform="translate(3 4)"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="3" stroke-linecap="round" transform="translate(-4 -4)"/>`);
   // 4) sombra bajo la barbilla
   s = s.replace('<rect x="140" y="170" width="20" height="30" fill="var(--piel)"', '<rect x="140" y="170" width="20" height="30" fill="var(--piel)"').replace(/(<rect x="140" y="170" width="20" height="30"[^>]*\/>)/, `$1<path d="M140 176 Q150 190 160 176 V172 H140 Z" fill="rgba(110,50,30,.28)"/>`);
-  // 5) cara: sombra del flequillo, nariz y brillo de mejilla (antes de las facciones)
+  // 5) cara: sombra del flequillo, brillo de mejilla (antes de las facciones)
   const cara = /(<circle cx="150" cy="134" r="50" fill="var\(--piel\)"[^>]*\/>)/;
-  s = s.replace(cara, `$1<path d="M106 112 Q150 96 194 112 Q150 106 106 118 Z" fill="rgba(110,50,30,.18)"/><path d="M168 98 q20 10 26 34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/><path d="M149 139 q-5 6 1 9" fill="none" stroke="rgba(90,40,25,.55)" stroke-width="2.6" stroke-linecap="round"/><circle cx="124" cy="146" r="2.4" fill="#fff" opacity=".7"/><circle cx="184" cy="146" r="2.4" fill="#fff" opacity=".7"/>`);
+  s = s.replace(cara, `$1<path d="M106 112 Q150 96 194 112 Q150 106 106 118 Z" fill="rgba(110,50,30,.18)"/><path d="M168 98 q20 10 26 34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/><circle cx="124" cy="146" r="2.4" fill="#fff" opacity=".7"/><circle cx="184" cy="146" r="2.4" fill="#fff" opacity=".7"/>`);
   // 6) manos: brillo
   s = s.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="11.5" fill="var\(--piel\)"([^>]*)\/>/g, (m, x, y) => m + `<circle cx="${+x - 3}" cy="${+y - 4}" r="3" fill="#fff" opacity=".45"/>`);
   // 7) zapatos con brillo (piernas paradas)

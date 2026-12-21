@@ -9,7 +9,9 @@
 | `mockup-perfil.png`, `mockup-celular.png` | Cómo se verá en tu perfil y en el feed |
 
 ## Qué detalle se subió (vs. v29)
-- **Monita con volumen:** brillo en cada rizo, sombra lateral y pliegues en el saco, luz y sombra en mangas, nariz, brillo en mejillas y manos, sombra bajo la barbilla.
+- **Monita con volumen:** brillo en cada rizo, sombra lateral y pliegues en el saco, luz y sombra en mangas, brillo en mejillas y manos, sombra bajo la barbilla (sin nariz).
+- **Borde de sticker limpio** (contorno blanco continuo, sin líneas dobles) y sombra suave.
+- **Sin menciones de estados** en láminas, cupón, mockups ni captions. El cupón ahora dice "te ayudamos en Penal · Civil · Familiar".
 - **Cuaderno real:** espiral metálica, doble margen rojo, borde inferior rasgado, esquina con sombra, hoja cuadriculada para el IMEI.
 - **Objetos de collage:** clips metálicos, post-its con esquina levantada y sombra curva, cintas washi con 4 diseños y bordes rotos, sellos de goma con tinta irregular ("MITO", "5", "7"), foto polaroid "mamá, 1998".
 - **Lectura más rápida:** marcatexto amarillo sobre la idea clave de cada lámina.
@@ -20,7 +22,7 @@
 ---
 
 ## Carrusel 1 · Lo que te dijo tu mamá vs. lo que dice la ley
-**Día sugerido:** lunes, 7:30–8:30 pm (hora de Sonora)
+**Día sugerido:** lunes, 7:30–8:30 pm
 
 **Caption:**
 Tu mamá tiene razón en casi todo… menos en esto 👀
@@ -35,9 +37,9 @@ Tu mamá tiene razón en casi todo… menos en esto 👀
 Cada lámina trae lo que puedes hacer HOY ✏️
 ¿Cuál te dijeron a ti? 👇 Mándaselo a quien necesita verlo.
 
-Primera consulta $199 · Sonora, Baja California y BCS. Escríbenos "199" 💬
+Primera consulta $199. Escríbenos "199" 💬
 
-#derechofamiliar #mitos #abogadamexico #hermosillo #tijuana #lapaz #sonora #bajacalifornia #bcs #ampara
+#derechofamiliar #mitos #abogadamexico #derechomexicano #consejoslegales #ampara
 
 **Primer comentario (lo pones tú al publicar):** ¿Cuál de los 5 te dijeron más veces? 1, 2, 3, 4 o 5 👇
 
@@ -62,7 +64,7 @@ Guárdalo hoy, agradécelo después 🧰
 ¿Cuántas tienes? Cuéntanos __/7 👇
 Para todo lo demás: primera consulta $199. Escríbenos "199" 💬
 
-#kitdeemergencia #tipslegales #documentos #hermosillo #tijuana #lapaz #sonora #bajacalifornia #bcs #ampara
+#kitdeemergencia #tipslegales #documentos #derechomexicano #consejoslegales #ampara
 
 **Primer comentario:** Yo tengo __/7. ¿Y tú? 😅
 
@@ -87,9 +89,9 @@ Para todo lo demás: primera consulta $199. Escríbenos "199" 💬
 - Si un carrusel tiene **más guardados que likes**, ese formato se repite.
 
 ## ✅ Para que la Lic. Jiménez confirme antes de publicar
-- [ ] Régimen de bienes (sociedad conyugal / separación) y que el **acta de matrimonio** indica el régimen, en Sonora, BC y BCS.
+- [ ] Régimen de bienes (sociedad conyugal / separación) y que el **acta de matrimonio** indica el régimen.
 - [ ] "Lo que firmas te obliga" y que un recibo sencillo puede servir como prueba.
-- [ ] Concubinato: requisitos en los 3 estados y que genera alimentos y herencia.
+- [ ] Concubinato: requisitos y que genera alimentos y herencia.
 - [ ] CNPP art. 104 (medidas de apremio) bien citado.
-- [ ] Testamento: "en septiembre suele haber descuentos" en los 3 estados.
+- [ ] Testamento: "en septiembre suele haber descuentos".
 - [ ] gob.mx/actas y gob.mx/curp vigentes; *#06# muestra el IMEI; 911 y 089.
